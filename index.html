@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Free AI maturity assessment for SaaS companies — benchmark your AI strategy across 8 departments against 2025 industry research. Community-driven and open-source." />
+<title>AI Maturity Assessment for SaaS — Benchmark your company in 5 minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fafaf7; --surface: #ffffff; --surface-2: #f4f3ee; --surface-3: #ebeae3;
+    --border: #e2e0d7; --border-strong: #c9c6b8;
+    --text: #1a1a1a; --text-secondary: #525152; --text-muted: #807e76;
+    --accent: #1f3d2e; --accent-hover: #284d3a; --accent-soft: #e8f0eb;
+    --teal: #1d6e56; --teal-bg: #e1f0ea;
+    --amber: #a87018; --amber-bg: #faecd9;
+    --blue: #1c5ba8; --blue-bg: #e6effb;
+    --red: #a32d2d; --red-bg: #fceaea;
+    --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh; font-feature-settings: 'cv11', 'ss01';
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  header.site {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 0; margin-bottom: 3rem; border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+    color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px;
+  }
+  .brand-mark {
+    width: 22px; height: 22px; background: var(--accent);
+    border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 12px;
+  }
+  .header-links { display: flex; gap: 16px; align-items: center; }
+  .header-link { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+  .header-link:hover { color: var(--text); }
+  h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 40px; font-weight: 600;
+    letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1rem;
+  }
+  h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.25rem; }
+  h3 { font-size: 16px; font-weight: 600; margin-bottom: 0.5rem; }
+  p { color: var(--text-secondary); }
+  p.lead { font-size: 18px; color: var(--text-secondary); line-height: 1.55; max-width: 540px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; font-size: 12px; font-weight: 500; margin-bottom: 1.25rem;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 26px; background: var(--accent); color: white;
+    border: none; border-radius: var(--radius); font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s; font-family: inherit; letter-spacing: -0.005em;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: scale(0.98); }
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+  .btn-secondary:hover { background: var(--surface-2); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .intro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 2.5rem 0; }
+  .intro-stat { padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .intro-stat-number { font-size: 22px; font-weight: 600; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .intro-stat-label { font-size: 12px; color: var(--text-muted); }
+  .dept-overview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin: 2rem 0; }
+  .dept-overview h3 { font-size: 13px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .dept-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .dept-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 13px; color: var(--text); cursor: pointer; border-radius: var(--radius-sm); transition: all 0.12s; user-select: none; }
+  .dept-item:hover { background: var(--surface-2); }
+  .dept-item.selected { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .dept-checkbox { width: 16px; height: 16px; border: 1.5px solid var(--border-strong); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.12s; }
+  .dept-item.selected .dept-checkbox { background: var(--accent); border-color: var(--accent); }
+  .dept-item.selected .dept-checkbox::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+  .credibility { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 1.5rem 0; font-size: 12px; color: var(--text-muted); }
+  .credibility-label { font-weight: 500; color: var(--text-secondary); margin-right: 4px; }
+  .credibility-source { padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-weight: 500; color: var(--text-secondary); }
+  .progress-section { margin-bottom: 2.5rem; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .progress-meta strong { color: var(--text); font-weight: 500; }
+  .progress-bar-wrap { height: 3px; background: var(--surface-3); border-radius: 2px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+  .dept-header { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 1.5rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+  .dept-icon-wrap { width: 52px; height: 52px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; font-family: 'Source Serif 4', serif; flex-shrink: 0; }
+  .dept-meta-text { flex: 1; }
+  .dept-meta-text .lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .dept-meta-text h2 { margin-bottom: 4px; }
+  .dept-meta-text p { font-size: 14px; color: var(--text-muted); }
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; transition: border-color 0.15s; }
+  .question-card.answered { border-color: var(--border-strong); }
+  .question-num { display: inline-block; padding: 2px 8px; background: var(--surface-2); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.02em; }
+  .question-text { font-size: 16px; font-weight: 500; line-height: 1.45; margin-bottom: 1.25rem; color: var(--text); }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all 0.12s; background: var(--surface); position: relative; }
+  .option:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .option.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+  .option-radio { width: 18px; height: 18px; border: 1.5px solid var(--border-strong); border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .option.selected .option-radio { border-color: var(--accent); background: var(--accent); }
+  .option.selected .option-radio::after { content: ''; width: 6px; height: 6px; background: white; border-radius: 50%; }
+  .option-content { flex: 1; min-width: 0; }
+  .option-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+  .option.selected .option-label { color: var(--accent); }
+  .option-text { font-size: 14px; line-height: 1.5; color: var(--text); }
+  .option input[type=radio] { display: none; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .results-hero { text-align: center; padding: 1rem 0 2.5rem; }
+  .stage-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; margin-bottom: 1.5rem; }
+  .stage-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .score-display { font-family: 'Source Serif 4', serif; font-size: 76px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--text); }
+  .score-display small { font-size: 28px; color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+  .score-description { font-family: 'Source Serif 4', serif; font-size: 17px; line-height: 1.55; color: var(--text-secondary); margin-top: 1rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .radar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.5rem; }
+  .radar-card h3 { font-size: 13px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .breakdown { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
+  .breakdown h3 { font-size: 13px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .breakdown-row { display: grid; grid-template-columns: 130px 1fr 70px 100px; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-name { font-size: 14px; font-weight: 500; }
+  .breakdown-track { height: 8px; background: var(--surface-3); border-radius: 4px; overflow: hidden; }
+  .breakdown-fill { height: 100%; transition: width 0.6s ease; border-radius: 4px; }
+  .breakdown-score { font-size: 14px; font-weight: 500; text-align: right; }
+  .breakdown-stage { font-size: 12px; color: var(--text-muted); text-align: right; }
+  .actions { display: flex; gap: 8px; margin-top: 1.25rem; }
+  .actions .btn { flex: 1; }
+  .community-cta { background: var(--accent); color: white; border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1rem; }
+  .community-cta h3 { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; color: white; margin-bottom: 8px; letter-spacing: -0.015em; }
+  .community-cta p { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 1.25rem; }
+  .community-cta a.btn { background: white; color: var(--accent); }
+  .community-cta a.btn:hover { background: var(--surface-2); }
+  .footer-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+  .footer-note a { color: var(--text-secondary); text-decoration: underline; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 20px; background: var(--text); color: white; border-radius: var(--radius); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .toast.show { opacity: 1; }
+  .loading { text-align: center; padding: 4rem 0; color: var(--text-muted); }
+  .error { background: var(--red-bg); border: 1px solid var(--red); border-radius: var(--radius); padding: 1rem 1.25rem; color: var(--red); font-size: 14px; }
+  @media (max-width: 640px) {
+    .container { padding: 1.5rem 1rem 4rem; }
+    h1 { font-size: 30px; }
+    .intro-grid { grid-template-columns: repeat(2, 1fr); }
+    .dept-list { grid-template-columns: repeat(2, 1fr); }
+    .breakdown-row { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .breakdown-track { grid-column: 1 / -1; order: 3; }
+    .breakdown-stage { display: none; }
+    .actions { flex-direction: column; }
+    .score-display { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="site">
+    <a href="#" class="brand"><span class="brand-mark">A</span> AI Maturity</a>
+    <div class="header-links">
+      <a href="https://github.com/stevermeister/ai-maturity" target="_blank" rel="noopener" class="header-link">★ GitHub</a>
+      <a href="https://youtube.com/@productivedevelopers" target="_blank" rel="noopener" class="header-link">@productivedevelopers ↗</a>
+    </div>
+  </header>
+  <main id="app"><div class="loading">Loading assessment…</div></main>
+  <div class="footer-note">
+    Open-source and community-maintained · <a href="https://github.com/stevermeister/ai-maturity">Suggest improvements on GitHub</a><br />
+    Based on 2025 research from McKinsey, DORA, Salesforce, a16z, and EU AI Act guidance. Calibrated for SaaS companies of 20–200 employees.
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'ai_maturity_v3';
+let CONTENT = null;
+const state = loadState() || { step: 'intro', currentDept: 0, answers: {}, selectedDepts: null };
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { return null; }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+function getActiveDepts() {
+  if (!CONTENT) return [];
+  if (!state.selectedDepts || state.selectedDepts.length === 0) return CONTENT.departments;
+  return CONTENT.departments.filter(d => state.selectedDepts.includes(d.id));
+}
+function getStage(score) {
+  return CONTENT.stages.find(s => score >= s.range[0] && score <= s.range[1]);
+}
+function calcDeptScore(deptId) {
+  const dept = CONTENT.departments.find(d => d.id === deptId);
+  if (!dept) return { score: 0, answered: 0, total: 0 };
+  const ans = state.answers[deptId] || {};
+  const qs = dept.questions;
+  const max = qs.length * 3;
+  const sum = qs.reduce((acc, _, i) => acc + (ans[i] !== undefined ? ans[i] : 0), 0);
+  return { score: max ? Math.round((sum / max) * 100) : 0, answered: Object.keys(ans).length, total: qs.length };
+}
+function calcOverall() {
+  const active = getActiveDepts();
+  const scores = active.map(d => calcDeptScore(d.id).score);
+  return scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+}
+function totalProgress() {
+  const active = getActiveDepts();
+  const totalQs = active.reduce((acc, d) => acc + d.questions.length, 0);
+  const answered = active.reduce((acc, d) => acc + Object.keys(state.answers[d.id] || {}).length, 0);
+  return { answered, total: totalQs, pct: totalQs ? Math.round((answered / totalQs) * 100) : 0 };
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+async function loadContent() {
+  try {
+    const res = await fetch('./content/questions.json');
+    if (!res.ok) throw new Error('Failed to load questions');
+    CONTENT = await res.json();
+    if (!state.selectedDepts) state.selectedDepts = CONTENT.departments.map(d => d.id);
+    render();
+  } catch (e) {
+    document.getElementById('app').innerHTML = `<div class="error">Could not load assessment content. Try refreshing the page. (${escapeHtml(e.message)})</div>`;
+  }
+}
+
+function render() {
+  saveState();
+  const app = document.getElementById('app');
+  if (state.step === 'intro') app.innerHTML = renderIntro();
+  else if (state.step === 'survey') app.innerHTML = renderSurvey();
+  else if (state.step === 'results') app.innerHTML = renderResults();
+  attachHandlers();
+}
+
+function renderIntro() {
+  const hasProgress = totalProgress().answered > 0;
+  const allDepts = CONTENT.departments;
+  const selectedSet = new Set(state.selectedDepts || []);
+  const totalQuestions = allDepts.reduce((acc, d) => acc + d.questions.length, 0);
+  const activeQuestions = allDepts.filter(d => selectedSet.has(d.id)).reduce((acc, d) => acc + d.questions.length, 0);
+
+  return `
+    <div style="max-width: 600px;">
+      <span class="badge"><span class="badge-dot"></span>Free · Open-source · Calibrated for SaaS 20–200</span>
+      <h1>How AI-ready is your company, really?</h1>
+      <p class="lead">Benchmark your AI maturity across up to 8 departments using concrete practices from 2025 industry research.</p>
+
+      <div class="intro-grid">
+        <div class="intro-stat"><div class="intro-stat-number">${totalQuestions}</div><div class="intro-stat-label">Research-backed questions</div></div>
+        <div class="intro-stat"><div class="intro-stat-number">${allDepts.length}</div><div class="intro-stat-label">Departments available</div></div>
+        <div class="intro-stat"><div class="intro-stat-number">${CONTENT.stages.length}</div><div class="intro-stat-label">Maturity stages</div></div>
+        <div class="intro-stat"><div class="intro-stat-number">~5</div><div class="intro-stat-label">Minutes per dept</div></div>
+      </div>
+
+      <div class="dept-overview">
+        <h3>Choose departments to assess (${selectedSet.size}/${allDepts.length} selected · ${activeQuestions} questions)</h3>
+        <div class="dept-list">
+          ${allDepts.map(d => `
+            <div class="dept-item ${selectedSet.has(d.id) ? 'selected' : ''}" data-dept-toggle="${d.id}">
+              <span class="dept-checkbox"></span>
+              <span>${escapeHtml(d.name)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="credibility">
+        <span class="credibility-label">Based on</span>
+        ${CONTENT.meta.sources.map(s => `<span class="credibility-source">${escapeHtml(s)}</span>`).join('')}
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 2rem;">
+        <button id="start" class="btn" ${selectedSet.size === 0 ? 'disabled' : ''}>${hasProgress ? 'Continue assessment' : 'Start assessment'} →</button>
+        ${hasProgress ? '<button id="reset" class="btn btn-ghost">Start over</button>' : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderSurvey() {
+  const active = getActiveDepts();
+  const dept = active[state.currentDept];
+  if (!dept) { state.step = 'results'; render(); return ''; }
+  const qs = dept.questions;
+  const ans = state.answers[dept.id] || {};
+  const prog = totalProgress();
+
+  return `
+    <div class="progress-section">
+      <div class="progress-meta">
+        <span>Department <strong>${state.currentDept + 1}</strong> of ${active.length}</span>
+        <span><strong>${prog.pct}%</strong> complete</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width: ${prog.pct}%"></div></div>
+    </div>
+
+    <div class="dept-header">
+      <div class="dept-icon-wrap">${escapeHtml(dept.icon)}</div>
+      <div class="dept-meta-text">
+        <div class="lbl">Department ${state.currentDept + 1}</div>
+        <h2>${escapeHtml(dept.name)}</h2>
+        <p>${escapeHtml(dept.subtitle)} · ${qs.length} questions</p>
+      </div>
+    </div>
+
+    ${qs.map((q, qi) => `
+      <div class="question-card ${ans[qi] !== undefined ? 'answered' : ''}">
+        <span class="question-num">Q${qi + 1}</span>
+        <div class="question-text">${escapeHtml(q.q)}</div>
+        <div class="options">
+          ${q.opts.map(opt => `
+            <label class="option ${ans[qi] === opt.s ? 'selected' : ''}">
+              <span class="option-radio"></span>
+              <input type="radio" name="q-${dept.id}-${qi}" value="${opt.s}" ${ans[qi] === opt.s ? 'checked' : ''} data-dept="${dept.id}" data-qi="${qi}" data-score="${opt.s}" />
+              <span class="option-content">
+                <div class="option-label">${escapeHtml(opt.lbl)}</div>
+                <div class="option-text">${escapeHtml(opt.t)}</div>
+              </span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('')}
+
+    <div class="nav">
+      <button id="prev" class="btn btn-ghost" ${state.currentDept === 0 ? 'disabled' : ''}>← Previous</button>
+      <button id="next" class="btn">${state.currentDept === active.length - 1 ? 'See my results' : 'Next department'} →</button>
+    </div>
+  `;
+}
+
+function renderResults() {
+  const active = getActiveDepts();
+  const overall = calcOverall();
+  const stage = getStage(overall);
+  const deptScores = active.map(d => ({ ...d, ...calcDeptScore(d.id) }));
+  const sorted = [...deptScores].sort((a, b) => b.score - a.score);
+  const strongest = sorted[0];
+  const weakest = sorted[sorted.length - 1];
+
+  const cx = 200, cy = 200, r = 130;
+  const n = deptScores.length;
+  let radarSvg = '';
+  if (n >= 3) {
+    const angles = deptScores.map((_, i) => (Math.PI * 2 * i) / n - Math.PI / 2);
+    const points = deptScores.map((d, i) => {
+      const radius = (d.score / 100) * r;
+      return `${cx + radius * Math.cos(angles[i])},${cy + radius * Math.sin(angles[i])}`;
+    }).join(' ');
+    const gridLevels = [0.25, 0.5, 0.75, 1].map(level => {
+      const pts = angles.map(a => `${cx + r * level * Math.cos(a)},${cy + r * level * Math.sin(a)}`).join(' ');
+      return `<polygon points="${pts}" fill="none" stroke="#e2e0d7" stroke-width="1" />`;
+    }).join('');
+    const labels = deptScores.map((d, i) => {
+      const lr = r + 24;
+      const x = cx + lr * Math.cos(angles[i]);
+      const y = cy + lr * Math.sin(angles[i]);
+      return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="#525152" style="font-size: 12px; font-family: Inter, sans-serif; font-weight: 500;">${escapeHtml(d.name)}</text>`;
+    }).join('');
+    radarSvg = `
+      <div class="radar-card">
+        <h3>Maturity by department</h3>
+        <svg viewBox="0 0 400 400" style="width: 100%; max-width: 400px; display: block; margin: 0 auto;" role="img" aria-label="Radar chart">
+          ${gridLevels}
+          ${angles.map(a => `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(a)}" y2="${cy + r * Math.sin(a)}" stroke="#e2e0d7" stroke-width="1" />`).join('')}
+          <polygon points="${points}" fill="${stage.color}" fill-opacity="0.18" stroke="${stage.color}" stroke-width="2" />
+          ${deptScores.map((d, i) => {
+            const radius = (d.score / 100) * r;
+            return `<circle cx="${cx + radius * Math.cos(angles[i])}" cy="${cy + radius * Math.sin(angles[i])}" r="4" fill="${stage.color}" />`;
+          }).join('')}
+          ${labels}
+        </svg>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="results-hero">
+      <div class="stage-pill" style="background: ${stage.bg}; color: ${stage.color};">
+        <span class="stage-dot" style="background: ${stage.color};"></span>
+        Stage: ${escapeHtml(stage.name)}
+      </div>
+      <div class="score-display">${overall}<small>/100</small></div>
+      <p class="score-description">${escapeHtml(stage.desc)}</p>
+    </div>
+
+    ${radarSvg}
+
+    <div class="breakdown">
+      <h3>Department breakdown</h3>
+      ${deptScores.map(d => {
+        const s = getStage(d.score);
+        return `
+          <div class="breakdown-row">
+            <div class="breakdown-name">${escapeHtml(d.name)}</div>
+            <div class="breakdown-track"><div class="breakdown-fill" style="width: ${d.score}%; background: ${s.color};"></div></div>
+            <div class="breakdown-score">${d.score}/100</div>
+            <div class="breakdown-stage">${escapeHtml(s.name)}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="community-cta">
+      <h3>Help us improve this assessment</h3>
+      <p>This is an open-source, community-driven project. Found something out of date? A tool we missed? A practice that's now Level 1 instead of Level 2? Suggest improvements on GitHub.</p>
+      <a href="https://github.com/stevermeister/ai-maturity/issues/new/choose" target="_blank" rel="noopener" class="btn">Suggest an improvement →</a>
+    </div>
+
+    <div class="actions">
+      <button id="restart" class="btn btn-ghost">Start over</button>
+      <button id="share" class="btn btn-secondary">Copy share link</button>
+    </div>
+  `;
+}
+
+function attachHandlers() {
+  document.querySelectorAll('[data-dept-toggle]').forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.deptToggle;
+      const set = new Set(state.selectedDepts || []);
+      if (set.has(id)) set.delete(id); else set.add(id);
+      state.selectedDepts = Array.from(set);
+      render();
+    };
+  });
+
+  const start = document.getElementById('start');
+  if (start) start.onclick = () => { state.step = 'survey'; state.currentDept = 0; render(); window.scrollTo(0, 0); };
+
+  const reset = document.getElementById('reset');
+  if (reset) reset.onclick = () => {
+    if (confirm('Clear all progress and start over?')) {
+      state.answers = {}; state.currentDept = 0; render();
+    }
+  };
+
+  document.querySelectorAll('input[type=radio]').forEach(el => {
+    el.onchange = (e) => {
+      const { dept, qi, score } = e.target.dataset;
+      if (!state.answers[dept]) state.answers[dept] = {};
+      state.answers[dept][qi] = parseInt(score);
+      render();
+    };
+  });
+
+  const next = document.getElementById('next');
+  if (next) next.onclick = () => {
+    const active = getActiveDepts();
+    if (state.currentDept < active.length - 1) {
+      state.currentDept++; render(); window.scrollTo(0, 0);
+    } else {
+      state.step = 'results'; render(); window.scrollTo(0, 0);
+    }
+  };
+
+  const prev = document.getElementById('prev');
+  if (prev) prev.onclick = () => {
+    if (state.currentDept > 0) { state.currentDept--; render(); window.scrollTo(0, 0); }
+  };
+
+  const restart = document.getElementById('restart');
+  if (restart) restart.onclick = () => {
+    if (confirm('Start a new assessment?')) {
+      Object.assign(state, { step: 'intro', currentDept: 0, answers: {} });
+      render(); window.scrollTo(0, 0);
+    }
+  };
+
+  const share = document.getElementById('share');
+  if (share) share.onclick = () => {
+    navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copied to clipboard'));
+  };
+}
+
+loadContent();
+</script>
+</body>
+</html>

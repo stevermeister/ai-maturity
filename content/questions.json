@@ -1,0 +1,400 @@
+{
+  "$schema": "./schema.json",
+  "version": "0.1.0",
+  "lastUpdated": "2026-05-22",
+  "meta": {
+    "title": "AI Maturity Assessment",
+    "description": "Benchmark your AI maturity across 8 departments. Calibrated for SaaS companies of 20–200 employees.",
+    "sources": [
+      "McKinsey State of AI 2025",
+      "DORA 2025",
+      "a16z CIO Survey 2025",
+      "Salesforce State of Sales 2026",
+      "EU AI Act"
+    ]
+  },
+  "stages": [
+    {
+      "name": "Initial",
+      "range": [0, 25],
+      "color": "#a32d2d",
+      "bg": "#fceaea",
+      "desc": "Ad-hoc and uncoordinated. AI is happening to your company, not for it."
+    },
+    {
+      "name": "Exploring",
+      "range": [26, 50],
+      "color": "#a87018",
+      "bg": "#faecd9",
+      "desc": "Pockets of experimentation. No clear strategy or coordination yet. Per McKinsey 2025, this is where most companies sit."
+    },
+    {
+      "name": "Operational",
+      "range": [51, 75],
+      "color": "#1c5ba8",
+      "bg": "#e6effb",
+      "desc": "AI integrated in workflows. Measurable impact in several teams. Top quartile of mid-market SaaS."
+    },
+    {
+      "name": "Transformative",
+      "range": [76, 100],
+      "color": "#1d6e56",
+      "bg": "#e1f0ea",
+      "desc": "AI-native operations with compounding strategic advantage. Only ~6% of organizations reach this level (McKinsey 2025)."
+    }
+  ],
+  "departments": [
+    {
+      "id": "eng",
+      "name": "Engineering",
+      "icon": "E",
+      "subtitle": "AI coding, code review, evals",
+      "questions": [
+        {
+          "q": "AI coding assistants (Cursor, GitHub Copilot, Claude Code)",
+          "opts": [
+            { "lbl": "Level 0", "t": "No company-paid tooling. Engineers use personal accounts or nothing at all.", "s": 0 },
+            { "lbl": "Level 1", "t": "Some engineers have personal Cursor/Copilot/Claude Code subscriptions. Adoption is uneven and unmeasured.", "s": 1 },
+            { "lbl": "Level 2", "t": "Cursor Business or Copilot Business deployed to >80% of engineers, with at least one tracked metric (acceptance rate, PR throughput, time-to-merge).", "s": 2 },
+            { "lbl": "Level 3", "t": "Two-tool stack live (e.g. Cursor for inline + Claude Code for agentic). Background agents convert Linear/Jira issues into PRs. Usage tied to engineering OKRs.", "s": 3 }
+          ]
+        },
+        {
+          "q": "AI in code review and CI",
+          "opts": [
+            { "lbl": "Level 0", "t": "Human-only PR reviews. No automated AI checks anywhere in the pipeline.", "s": 0 },
+            { "lbl": "Level 1", "t": "One engineer trialing CodeRabbit/Greptile/Copilot Code Review on a personal repo. No PR is blocked by AI feedback.", "s": 1 },
+            { "lbl": "Level 2", "t": "CodeRabbit or Greptile installed on the main repo with required-comment-resolution before merge. AI summary auto-generated per PR.", "s": 2 },
+            { "lbl": "Level 3", "t": "PRs auto-blocked unless AI-flagged critical issues addressed. AI agents auto-fix lint/security findings. Rules tuned to suppress >70% of low-signal noise.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Internal AI platform / model gateway",
+          "opts": [
+            { "lbl": "Level 0", "t": "Engineers paste production data into personal ChatGPT.com accounts. No oversight.", "s": 0 },
+            { "lbl": "Level 1", "t": "Paid ChatGPT Team / Claude Team / Microsoft Copilot, but no audit of how models are used in production code paths.", "s": 1 },
+            { "lbl": "Level 2", "t": "Centralized LLM gateway in place (LiteLLM, Portkey, OpenRouter, or in-house) with per-team budgets, model fallback, and basic prompt logging.", "s": 2 },
+            { "lbl": "Level 3", "t": "Internal AI platform with prompt registry, evals integration, secrets handling, observability piped to Braintrust/Langfuse, and self-serve agent-building UI for non-engineers.", "s": 3 }
+          ]
+        },
+        {
+          "q": "LLM evals and observability (only if you ship AI features in your product)",
+          "opts": [
+            { "lbl": "Level 0", "t": "Vibe checks only — manual prompt testing in playground. No production traces logged. Prompts hardcoded in app code.", "s": 0 },
+            { "lbl": "Level 1", "t": "Production tracing tool installed (Langfuse / Braintrust / LangSmith). Cost and latency dashboards visible. Prompts in Git.", "s": 1 },
+            { "lbl": "Level 2", "t": "Curated eval dataset of 100+ representative cases. LLM-as-judge with binary pass/fail. Regression tests run in CI on every prompt change.", "s": 2 },
+            { "lbl": "Level 3", "t": "Eval-driven development: shadow models on sampled production traffic, A/B prompt rollouts, online scoring feeds back into the offline dataset. Frontier models evaluated within hours of release.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "icon": "P",
+      "subtitle": "Discovery, PRDs, prototyping",
+      "questions": [
+        {
+          "q": "Customer discovery and research synthesis",
+          "opts": [
+            { "lbl": "Level 0", "t": "Manual interview notes. No transcript tooling. Insights live in private docs.", "s": 0 },
+            { "lbl": "Level 1", "t": "Otter.ai / Granola transcribing calls. PMs manually quote from transcripts in tickets.", "s": 1 },
+            { "lbl": "Level 2", "t": "Dovetail or BuildBetter aggregating interview transcripts. AI tags themes and surfaces pain points across 20+ interviews. Insights linked to roadmap items.", "s": 2 },
+            { "lbl": "Level 3", "t": "Continuous discovery loop: AI agent monitors support tickets + Gong calls + product analytics, auto-clusters signals into opportunity briefs. PM reviews and prioritizes weekly.", "s": 3 }
+          ]
+        },
+        {
+          "q": "AI-assisted PRDs and specs",
+          "opts": [
+            { "lbl": "Level 0", "t": "PRDs written from scratch in Google Docs/Notion. No template, no AI.", "s": 0 },
+            { "lbl": "Level 1", "t": "PMs use ChatGPT/Claude ad-hoc to draft sections. Output quality varies widely.", "s": 1 },
+            { "lbl": "Level 2", "t": "Standardized PRD template + ChatPRD or in-house custom GPT trained on past specs. PRDs include AI-generated user stories, edge cases, success metrics. Human-reviewed before sign-off.", "s": 2 },
+            { "lbl": "Level 3", "t": "PRDs auto-pull historical analytics from Amplitude/Mixpanel, customer quotes from Dovetail, and competitive intel from Perplexity. PMs spend their time on framing and tradeoffs, not assembly.", "s": 3 }
+          ]
+        },
+        {
+          "q": "AI prototyping (v0, Bolt, Lovable, Replit)",
+          "opts": [
+            { "lbl": "Level 0", "t": "Static Figma mockups only. Engineering writes the first interactive prototype.", "s": 0 },
+            { "lbl": "Level 1", "t": "PMs occasionally use v0/Bolt/Lovable for personal experiments. Outputs not shared with the team.", "s": 1 },
+            { "lbl": "Level 2", "t": "PMs routinely ship clickable prototypes with v0 or Lovable for user testing within hours. Prototypes feed into engineering scoping.", "s": 2 },
+            { "lbl": "Level 3", "t": "Prototype-first discovery is the org standard. Prototypes connect to real APIs/data. 10+ users tested before any engineering kickoff. Engineering uses the prototype as the spec.", "s": 3 }
+          ]
+        },
+        {
+          "q": "AI features in your own product",
+          "opts": [
+            { "lbl": "Level 0", "t": "No AI features shipped to customers.", "s": 0 },
+            { "lbl": "Level 1", "t": "One AI feature in beta (chat, summarization, autocomplete) using OpenAI/Anthropic API directly with no eval framework.", "s": 1 },
+            { "lbl": "Level 2", "t": "Multiple AI features in production. Prompt registry, eval dataset, cost/latency observability (Braintrust/Langfuse). PM and engineering own a \"model spec\" document.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI is core differentiation. Multi-model strategy with routing logic per task. PM and AI engineering operate as one team with shared evals as the source of truth.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "icon": "S",
+      "subtitle": "Prospecting, calls, deals",
+      "questions": [
+        {
+          "q": "Outbound prospecting and personalization",
+          "opts": [
+            { "lbl": "Level 0", "t": "SDRs build lists manually from LinkedIn. Same template for every prospect.", "s": 0 },
+            { "lbl": "Level 1", "t": "Apollo or ZoomInfo seats deployed. Reps copy-paste lists into HubSpot/Salesforce. Light personalization (first line manually written).", "s": 1 },
+            { "lbl": "Level 2", "t": "Clay enrichment workflows pulling 5+ signals (funding, hiring, news, tech stack). GPT-driven personalization at scale, sent via Smartlead/Instantly with reply-rate tracking.", "s": 2 },
+            { "lbl": "Level 3", "t": "Multi-step AI agent workflow: signal-triggered outbound, Clay + Apollo + custom LLM scoring + automatic follow-ups. Reply rate >5% on cold. SDR role evolved from sender to orchestrator.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Conversation intelligence and call coaching",
+          "opts": [
+            { "lbl": "Level 0", "t": "Calls not recorded. Managers coach from memory.", "s": 0 },
+            { "lbl": "Level 1", "t": "Calls recorded with transcripts but no systematic review. Coaching ad-hoc.", "s": 1 },
+            { "lbl": "Level 2", "t": "Gong (or Chorus / Avoma / Oliv) deployed across all calls. Deal scorecards auto-run. Managers review flagged risks weekly.", "s": 2 },
+            { "lbl": "Level 3", "t": "Conversation intelligence wired into CRM and forecast process: AI surfaces deal risks pre-pipeline-review, auto-updates fields from call content, prompts reps in real-time during live calls.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Deal management and forecasting",
+          "opts": [
+            { "lbl": "Level 0", "t": "Pipeline in spreadsheets. Reps update CRM under duress.", "s": 0 },
+            { "lbl": "Level 1", "t": "HubSpot/Salesforce CRM with manual stages. Weekly forecast based on rep judgment.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI-assisted forecast (Gong Forecast, Clari, Salesforce Einstein) blending CRM with email/call activity. Forecast accuracy tracked vs actuals.", "s": 2 },
+            { "lbl": "Level 3", "t": "Continuous deal scoring: AI agents auto-update CRM, generate next-step recommendations, draft follow-ups, write deal summaries. Reps spend >50% of time selling (industry average is 40%).", "s": 3 }
+          ]
+        },
+        {
+          "q": "AI SDR / autonomous agents for top of funnel",
+          "opts": [
+            { "lbl": "Level 0", "t": "Inbound only. No AI in the funnel.", "s": 0 },
+            { "lbl": "Level 1", "t": "Drift/Intercom rule-based qualification on the website.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI SDR (Artisan, 11x, AiSDR) handling untouched/low-priority leads. Humans on high-intent. Clear handoff rules. Meetings booked per AI agent tracked.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI agents handle all top-of-funnel research, first-touch outreach, qualification, and meeting booking on a defined ICP. Humans focus on closing.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "icon": "M",
+      "subtitle": "Content, SEO, personalization",
+      "questions": [
+        {
+          "q": "Content production",
+          "opts": [
+            { "lbl": "Level 0", "t": "All content written manually. Freelancers/agencies engaged for blog posts.", "s": 0 },
+            { "lbl": "Level 1", "t": "Marketers use ChatGPT/Claude individually for first drafts. Quality and brand voice inconsistent. No documented prompt library.", "s": 1 },
+            { "lbl": "Level 2", "t": "Documented brand voice + Jasper Brand Voice or custom GPT trained on past content. Content briefs include SEO data from Clearscope/Surfer. AI-drafts, human-edits with explicit AI-disclosure policy.", "s": 2 },
+            { "lbl": "Level 3", "t": "Multi-channel engine: AI generates blog drafts, ad variations, email sequences, social posts from one brief. Localized for 5+ languages on launch day. Velocity 5–10x of pre-AI baseline.", "s": 3 }
+          ]
+        },
+        {
+          "q": "SEO and generative engine optimization (GEO)",
+          "opts": [
+            { "lbl": "Level 0", "t": "SEO done by gut. No keyword research. No content briefs.", "s": 0 },
+            { "lbl": "Level 1", "t": "Clearscope or Surfer used for top-priority blog posts. Coverage scores tracked.", "s": 1 },
+            { "lbl": "Level 2", "t": "Every published piece passes a Clearscope/Surfer threshold and is briefed against SERP analysis. Content team tracks AI-search citations (Profound/Peec AI) for top funnel pages.", "s": 2 },
+            { "lbl": "Level 3", "t": "GEO + SEO unified: structured data, llms.txt, content engineered for citation in ChatGPT/Perplexity/Gemini. Programmatic SEO with AI. Share-of-voice tracked across Google and AI search engines.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Personalization and conversion optimization",
+          "opts": [
+            { "lbl": "Level 0", "t": "One landing page per campaign. Same homepage for everyone.", "s": 0 },
+            { "lbl": "Level 1", "t": "A/B tests on hero copy via Optimizely or Webflow. Manual segments only.", "s": 1 },
+            { "lbl": "Level 2", "t": "Mutiny (or equivalent) deployed for B2B. 5+ persona-based variants of high-traffic pages. Conversion uplift measured against control.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI generates and tests headline/CTA/social proof variants automatically. Visitor-level personalization tied to firmographic enrichment, with measurable lift on demo-booking rate.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Marketing analytics and reporting",
+          "opts": [
+            { "lbl": "Level 0", "t": "Reports built in spreadsheets monthly.", "s": 0 },
+            { "lbl": "Level 1", "t": "Dashboards in HubSpot/GA4 reviewed by humans.", "s": 1 },
+            { "lbl": "Level 2", "t": "Natural-language analytics (Amplitude AI, Mixpanel AI) — PMM/growth self-serve queries. Weekly AI-generated narrative reports.", "s": 2 },
+            { "lbl": "Level 3", "t": "Always-on AI agent monitors campaign + funnel KPIs, surfaces anomalies, drafts performance summaries for leadership. CMO reviews AI-prepared decks rather than asks for them.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "name": "People & HR",
+      "icon": "H",
+      "subtitle": "Recruiting, AI policy, L&D",
+      "questions": [
+        {
+          "q": "Recruiting — sourcing and screening",
+          "opts": [
+            { "lbl": "Level 0", "t": "Inbound applications only. No sourcing tool. Recruiters search LinkedIn manually.", "s": 0 },
+            { "lbl": "Level 1", "t": "LinkedIn Recruiter + manual outreach. ATS holds applications but no AI scoring.", "s": 1 },
+            { "lbl": "Level 2", "t": "Gem or HireEZ for AI-driven sourcing with automated outreach. ATS (Ashby is common at this stage) auto-parses resumes. Bias-aware screening rules in place.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI agents handle full top-of-funnel: pipeline-aware sourcing, personalized outreach, screening conversations (Paradox/Humanly), interview scheduling. Recruiter time-per-hire down 50%+.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Internal AI policy and employee enablement",
+          "opts": [
+            { "lbl": "Level 0", "t": "No AI policy. Employees use personal ChatGPT accounts on company data.", "s": 0 },
+            { "lbl": "Level 1", "t": "Verbal \"be careful\" guidance. Some teams have ChatGPT Team or Copilot but adoption uneven across the org.", "s": 1 },
+            { "lbl": "Level 2", "t": "Documented AI-use policy covering approved tools, data classes, mandatory training. SSO-managed access to ChatGPT Team / Microsoft 365 Copilot / Glean. AI literacy training delivered (also EU AI Act Article 4).", "s": 2 },
+            { "lbl": "Level 3", "t": "Centralized AI platform (Glean as company \"AI workspace\" or in-house gateway). Usage analytics by team. Quarterly policy reviews. Named AI Governance Officer. Audit trail retained 6 months.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Performance management and L&D",
+          "opts": [
+            { "lbl": "Level 0", "t": "Annual reviews drafted manually. No continuous feedback.", "s": 0 },
+            { "lbl": "Level 1", "t": "Lattice / Culture Amp / 15Five deployed with templates. Managers write reviews from scratch.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI assists in drafting performance reviews from continuous feedback (peer reviews, 1:1 notes, accomplishments). Managers edit. AI also supports L&D with personalized learning paths.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI agents synthesize 360 feedback, surface skill gaps, recommend learning content, and draft career-pathway conversations. Review writing time down 60%+. Quality measured (calibration sessions, employee NPS).", "s": 3 }
+          ]
+        },
+        {
+          "q": "Interview process and evaluation",
+          "opts": [
+            { "lbl": "Level 0", "t": "Unstructured interviews. Calibration ad-hoc.", "s": 0 },
+            { "lbl": "Level 1", "t": "Structured interview kits in Greenhouse/Ashby. AI not used in evaluation.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI interview-notes summary tools (BrightHire, Metaview, native ATS features) capture and summarize interviews. Structured scorecards. Bias detection in place.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI-assisted scoring against rubrics with explicit human override. Bias audits performed and published. For EU companies: FRIA (Fundamental Rights Impact Assessment) completed for AI used in hiring decisions.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "icon": "F",
+      "subtitle": "Spend, FP&A, close",
+      "questions": [
+        {
+          "q": "Spend management and AP automation",
+          "opts": [
+            { "lbl": "Level 0", "t": "Receipts collected via email/spreadsheet. Manual coding into QuickBooks.", "s": 0 },
+            { "lbl": "Level 1", "t": "Expensify or basic Brex/Ramp deployed. Receipts captured but coding manual.", "s": 1 },
+            { "lbl": "Level 2", "t": "Ramp or Brex with AI receipt-matching, auto-categorization, policy enforcement on cards. AP automation (Bill.com, Glean) handling 80%+ invoices with auto-coding.", "s": 2 },
+            { "lbl": "Level 3", "t": "Closed-loop spend management. Ramp Intelligence flags savings. AP agent processes invoices end-to-end (extract, code, match-to-PO, route). Month-end close reduced 50%+.", "s": 3 }
+          ]
+        },
+        {
+          "q": "FP&A and forecasting",
+          "opts": [
+            { "lbl": "Level 0", "t": "All planning in spreadsheets. No scenario modeling. Rolling forecast not maintained.", "s": 0 },
+            { "lbl": "Level 1", "t": "Mosaic or Cube with basic SaaS metrics dashboards. Forecasts updated monthly.", "s": 1 },
+            { "lbl": "Level 2", "t": "Pigment / Mosaic with driver-based models, multi-scenario planning, monthly rolling forecasts, AI-assisted variance commentary. Integrates HRIS, CRM, ERP data.", "s": 2 },
+            { "lbl": "Level 3", "t": "Pigment Analyst Agent (or equivalent) auto-generates variance explanations. AI flags forecast risks pre-meeting. Scenario sims run on demand from natural-language prompts. Forecast accuracy tracked and improving.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Bookkeeping and month-end close",
+          "opts": [
+            { "lbl": "Level 0", "t": "Manual journal entries. Reconciliation done quarterly.", "s": 0 },
+            { "lbl": "Level 1", "t": "QuickBooks Online or Xero with AI auto-categorization.", "s": 1 },
+            { "lbl": "Level 2", "t": "Bank feeds + AI reconciliation matching 90%+ of transactions. Outsourced bookkeeper or in-house using AI tooling reduces close to <10 days.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI agent owns daily close: anomaly detection flags miscoded transactions, auto-generates accruals, reconciles intercompany, prepares draft month-end packages for controller review. Close <5 days.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Board reporting and investor updates",
+          "opts": [
+            { "lbl": "Level 0", "t": "Board deck assembled the night before. Metrics inconsistent month-to-month.", "s": 0 },
+            { "lbl": "Level 1", "t": "Standard board template reused. Manually updated each cycle.", "s": 1 },
+            { "lbl": "Level 2", "t": "Pigment/Mosaic exports auto-populate the board deck with current numbers. AI drafts narrative commentary. Finance reviews and edits.", "s": 2 },
+            { "lbl": "Level 3", "t": "Always-on board portal with live KPIs. AI generates monthly investor updates from financial system + ops metrics. CFO edits rather than authors.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Customer Support",
+      "icon": "C",
+      "subtitle": "Deflection, KB, agent assist",
+      "questions": [
+        {
+          "q": "First-line response and ticket deflection",
+          "opts": [
+            { "lbl": "Level 0", "t": "All tickets routed to humans. Response time >24h.", "s": 0 },
+            { "lbl": "Level 1", "t": "Static FAQ/help center + rule-based chatbot deflection.", "s": 1 },
+            { "lbl": "Level 2", "t": "Intercom Fin or Zendesk AI deployed on the help center, trained on KB content. Deflecting 30–50% of tickets at $0.99/resolution. CSAT tracked separately for AI vs. human.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI agent takes actions end-to-end via API (refunds, password resets, plan changes). Deflection 60–70%. Per-resolution pricing aligned with outcomes. Handoff context preserved into the human inbox.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Knowledge base and RAG infrastructure",
+          "opts": [
+            { "lbl": "Level 0", "t": "Help center is outdated and not maintained.", "s": 0 },
+            { "lbl": "Level 1", "t": "Help center current but flat search. Agents Slack-search internally for answers.", "s": 1 },
+            { "lbl": "Level 2", "t": "KB is the source of truth for the AI agent and copilot. Gap-detection (Forethought Discover, Intercom AI Insights) flags missing content based on unresolved tickets.", "s": 2 },
+            { "lbl": "Level 3", "t": "Continuous knowledge loop: human-resolved tickets auto-generate KB drafts. KB versioned. AI agent accuracy tracked per article. Team owns \"% AI deflection by KB article\".", "s": 3 }
+          ]
+        },
+        {
+          "q": "Agent assist (AI copilot for human reps)",
+          "opts": [
+            { "lbl": "Level 0", "t": "Reps draft replies from scratch.", "s": 0 },
+            { "lbl": "Level 1", "t": "Macro / canned-response library.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI copilot (Fin AI Copilot, Zendesk Copilot, Cresta) drafts replies based on ticket content + KB. Agent edits before sending. First-contact resolution and AHT tracked.", "s": 2 },
+            { "lbl": "Level 3", "t": "Real-time AI guidance during live chat/calls (Cresta Agent Assist). QA AI scores 100% of conversations (vs legacy 2% sample). Coaching prompts adjust per-agent based on patterns.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Voice and phone support",
+          "opts": [
+            { "lbl": "Level 0", "t": "No phone support OR human-only phone support.", "s": 0 },
+            { "lbl": "Level 1", "t": "IVR with rule-based menu. Humans handle all calls.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI voice agent (Sierra, Bland AI, Ringly.io) handles tier-1 calls (status, returns, scheduling) with handoff to humans. Containment rate tracked.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI voice handles tier-1 + tier-2. Multilingual support (50+ languages). Seamless handoff with full context. Real-time voice quality monitoring.", "s": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal & Compliance",
+      "icon": "L",
+      "subtitle": "Contracts, EU AI Act, IP",
+      "questions": [
+        {
+          "q": "Contract review (NDAs, MSAs, vendor agreements)",
+          "opts": [
+            { "lbl": "Level 0", "t": "GC reviews every NDA/MSA from scratch. Outside counsel for anything novel.", "s": 0 },
+            { "lbl": "Level 1", "t": "Standardized templates. Manual review with checklists.", "s": 1 },
+            { "lbl": "Level 2", "t": "LegalOn or Spellbook deployed in Word/Google Docs. AI flags non-standard clauses against company playbook. Review time per NDA cut 50%+.", "s": 2 },
+            { "lbl": "Level 3", "t": "Ironclad CLM with Jurist agent end-to-end: AI generates first-pass redline, routes for approval, tracks obligations, flags renewal/auto-termination dates. Legal handles only escalations.", "s": 3 }
+          ]
+        },
+        {
+          "q": "AI governance — EU AI Act readiness",
+          "opts": [
+            { "lbl": "Level 0", "t": "No AI governance program. No inventory of AI tools used internally or in product.", "s": 0 },
+            { "lbl": "Level 1", "t": "Aware of EU AI Act. Informal list of AI tools maintained.", "s": 1 },
+            { "lbl": "Level 2", "t": "AI tool inventory maintained. Risk classification per AI Act (prohibited / high-risk / limited / minimal) for each system in product and internal use. AI literacy training delivered (Article 4 obligation, Feb 2025). DPIA + FRIA template ready.", "s": 2 },
+            { "lbl": "Level 3", "t": "Named AI Governance Officer. Six-month log retention for high-risk AI systems. Vendor compliance verified at procurement. FRIA + DPIA completed before deployment. Conformity assessment docs in place if you are a provider under the Act.", "s": 3 }
+          ]
+        },
+        {
+          "q": "Legal research and memo drafting",
+          "opts": [
+            { "lbl": "Level 0", "t": "Westlaw / Lexis traditional research. Outside counsel for complex questions.", "s": 0 },
+            { "lbl": "Level 1", "t": "GC uses ChatGPT/Claude for first-pass research (with hallucination risk). Manual verification required.", "s": 1 },
+            { "lbl": "Level 2", "t": "Harvey (if AmLaw firm relationship) or Vincent AI / Lexis+ AI / Westlaw Precision AI for grounded research with citations. Outside counsel spend materially reduced.", "s": 2 },
+            { "lbl": "Level 3", "t": "Internal legal AI agent with RAG over company contracts, policies, and prior memos. Novel research questions answered in hours rather than days.", "s": 3 }
+          ]
+        },
+        {
+          "q": "IP, copyright, and AI-output handling",
+          "opts": [
+            { "lbl": "Level 0", "t": "No policy on AI-generated content (code, marketing, designs).", "s": 0 },
+            { "lbl": "Level 1", "t": "Verbal \"be careful\" but no documentation.", "s": 1 },
+            { "lbl": "Level 2", "t": "Documented policy on AI tool use covering training-data restrictions, copyright attribution, what is allowed in code/marketing/customer comms. Copilot IP indemnification clauses understood.", "s": 2 },
+            { "lbl": "Level 3", "t": "AI-output ownership tracked through provenance metadata. License compliance reviewed before any AI tool added to stack. Legal involved in every AI-feature shipping decision.", "s": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}
